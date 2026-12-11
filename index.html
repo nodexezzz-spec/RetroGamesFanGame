@@ -111,8 +111,19 @@ const games=[{
  maker:"E-Gor & Spire · Fan-made hack",
  platform:"NINTENDO 64",
  details:"Ocarina of Time ROM Hack · Demo",
+ cover:"https://static.wixstatic.com/media/1a3348_ca1b03834afa413a93d5b5f20533ccbb~mv2.png/v1/fill/w_216%2Ch_162%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/dhf_demo_icon.png",
+ cover:"https://static.wixstatic.com/media/1a3348_ca1b03834afa413a93d5b5f20533ccbb~mv2.png/v1/fill/w_216%2Ch_162%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/dhf_demo_icon.png",
  embed:"https://www.retrogames.cc/embed/42736-dark-hyrule-fantasy-demo.html",
  controls:"<b>Dark Hyrule Fantasy Demo</b><span>Hack de The Legend of Zelda: Ocarina of Time</span><span>Creado por E-Gor y Spire</span><span>Controles: cruceta y botones del mando N64; haz clic dentro del juego para activar el teclado</span>"
+},
+{
+ name:"Zelda's Birthday",
+ maker:"Spinout (Rhett Osborne) · Fan-made hack",
+ platform:"NINTENDO 64",
+ details:"Ocarina of Time · Aventura fan-made · 2008",
+ cover:"https://pbs.twimg.com/media/Fxjl5OzaMAAgKwZ.jpg",
+ embed:"https://www.retrogames.cc/embed/44123-zeldas-birthday.html",
+ controls:"<b>Zelda's Birthday</b><span>Conversión total de The Legend of Zelda: Ocarina of Time</span><span>Creador principal: Rhett Osborne, conocido como Spinout, junto a colaboradores</span><span>Incluye tres mazmorras rediseñadas, una historia nueva y misiones opcionales</span><span>Controles: mando de Nintendo 64; haz clic en el juego para activar el teclado</span>"
 }];
 let index=0;
 const $=id=>document.getElementById(id);
@@ -122,6 +133,8 @@ function render(){
  setTimeout(()=>{
   $("gameName").textContent=g.name;
   $("maker").textContent=g.maker;
+  $("gameCover").src=g.cover;
+  $("gameCover").alt="Portada de "+g.name;
   $("count").textContent=String(index+1).padStart(2,"0")+" / "+String(games.length).padStart(2,"0");
   $("slide").classList.remove("changing");
   $("artFrame").classList.remove("crt-on");void $("artFrame").offsetWidth;$("artFrame").classList.add("crt-on");
