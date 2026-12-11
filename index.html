@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<title>RetroGamesFanMade</title>
+<title>Mario 64 Multiplayer · RetroGamesFanMade</title>
 <style>
 :root{color-scheme:dark;--white:#f7f7f7;--muted:#a5a5a5}
 *{box-sizing:border-box}
@@ -14,6 +14,7 @@ body{height:100svh;min-height:100%;overscroll-behavior:none}
 #slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5vh 8vw 10vh;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
 #artFrame{width:min(78vw,900px);height:min(67vh,680px);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;transition:transform .25s ease-out}
 #artFrame::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 40%,#ffffff1f 50%,transparent 60%);transform:translateX(-100%);animation:sheen 5s ease-in-out infinite}
+#gameCover{display:block;width:min(78vw,620px);height:min(67vh,600px);object-fit:contain;border-radius:8px;filter:drop-shadow(0 18px 45px #000b)}
 #coverFallback{display:flex;width:min(78vw,620px);height:min(67vh,600px);align-items:center;justify-content:center;flex-direction:column;gap:14px;text-align:center;background:radial-gradient(ellipse at 50% 45%,#344b35 0%,#15221a 45%,#080b09 78%);border:1px solid #293b2b;border-radius:8px;padding:24px}
 #coverFallback strong{font-family:Georgia,serif;font-size:clamp(28px,6vw,64px);font-weight:500;color:#f2e7c9;text-shadow:0 3px 20px #000}
 #coverFallback span{font-size:11px;letter-spacing:3px;color:#c8c0a3}
@@ -87,10 +88,10 @@ body{height:100svh;min-height:100%;overscroll-behavior:none}
 <button class="nav prev" id="prev" aria-label="Juego anterior">‹</button>
 <div id="slide" role="button" tabindex="0" aria-label="Toca para jugar">
  <div id="artFrame">
-  <div id="coverFallback"><strong>OLIVER'S TOOLS</strong><span>FAN-MADE WEB PROJECT</span></div>
+  <img id="gameCover" src="https://cdn.mobygames.com/covers/4040864-super-mario-64-nintendo-64-front-cover.jpg" alt="Portada de Super Mario 64 para Nintendo 64">
  </div>
- <div id="gameName">Oliver's Tools</div>
- <div id="maker">FAN-MADE WEB PROJECT</div>
+ <div id="gameName">Mario 64 Multiplayer</div>
+ <div id="maker">OLIVER'S TOOLS</div>
  <div id="tapHint">Toca para jugar_</div>
 </div>
 <button class="nav next" id="next" aria-label="Siguiente juego">›</button>
@@ -99,19 +100,19 @@ body{height:100svh;min-height:100%;overscroll-behavior:none}
 <div id="scanBar"></div>
 </section>
 <section id="playerView" aria-label="Reproductor">
- <div id="playerBar"><button id="playerBack" type="button">← Catálogo</button><strong id="playerTitle">OLIVER'S TOOLS</strong><button id="playerFullscreen" type="button">⛶ Pantalla completa</button></div>
+ <div id="playerBar"><button id="playerBack" type="button">← Catálogo</button><strong id="playerTitle">MARIO 64 MULTIPLAYER</strong><button id="playerFullscreen" type="button">⛶ Pantalla completa</button></div>
  <div id="gameInfo"><span id="gamePlatform">WEB</span><span id="gameDetails">Proyecto fan-made · Navegador</span><button id="controlsToggle" type="button">Información</button></div>
- <div id="emulatorScreen"><iframe id="gameFrame" title="Oliver's Tools" allow="fullscreen; autoplay; gamepad" allowfullscreen webkitallowfullscreen mozallowfullscreen scrolling="no" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+ <div id="emulatorScreen"><iframe id="gameFrame" title="Mario 64 Multiplayer" allow="fullscreen; autoplay; gamepad" allowfullscreen webkitallowfullscreen mozallowfullscreen scrolling="no" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
  <div id="controlsPanel"><b>Información del proyecto</b><span>Proyecto web independiente</span><span>Controles: los que ofrezca la página original</span><span>Si no carga integrado, usa la opción de abrir en una pestaña nueva</span></div>
 </section>
 <script>
 const games=[{
- name:"Oliver's Tools",
- maker:"Fan-made web project",
+ name:"Mario 64 Multiplayer",
+ maker:"Oliver's Tools",
  platform:"WEB",
- details:"Proyecto fan-made · Navegador",
+ details:"Mario 64 Multiplayer · Navegador",
  embed:"https://olivers.tools/?play",
- controls:"<b>Información del proyecto</b><span>Proyecto web independiente</span><span>Controles: los que ofrezca la página original</span><span>Si no carga integrado, usa la opción de abrir en una pestaña nueva</span>"
+ controls:"<b>Mario 64 Multiplayer</b><span>Proyecto de Oliver's Tools</span><span>Controles: los que ofrece el juego</span><span>Si no carga integrado, prueba a abrir el juego en una pestaña nueva</span>"
 }];
 let index=0;
 const $=id=>document.getElementById(id);
