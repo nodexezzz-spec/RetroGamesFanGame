@@ -41,7 +41,7 @@ body{height:100svh;min-height:100%;overscroll-behavior:none}
 #backCategories{position:absolute;top:max(14px,env(safe-area-inset-top));left:14px;z-index:5;border:1px solid #ffffff35;background:#151515;color:#fff;border-radius:7px;padding:9px 13px;font-size:12px;letter-spacing:.4px}
 #catalog.category-mode #backCategories{display:block}#backCategories{display:none}
 #zeldaShortcut{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;z-index:5;border:1px solid #ffffff35;background:#151515;color:#fff;border-radius:7px;padding:9px 13px;font-size:12px;letter-spacing:.4px}
-#catalog.category-mode #zeldaShortcut{display:block}#zeldaShortcut{display:none}
+#catalog:not(.category-mode) #zeldaShortcut{display:block}#catalog.category-mode #zeldaShortcut{display:none}
 @keyframes crtOn{0%{opacity:0;transform:scale(1,.01)}40%{opacity:1;transform:scale(1,1.03)}70%{transform:scale(1,.99)}100%{opacity:1;transform:none}}
 #artFrame.crt-on #gameCover,#artFrame.crt-on #coverFallback{animation:crtOn .45s ease-out both}
 @keyframes typing{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
