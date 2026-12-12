@@ -40,6 +40,8 @@ body{height:100svh;min-height:100%;overscroll-behavior:none}
 .nav:hover,.nav:active{opacity:1;color:#fff}.nav:active{transform:translateY(-50%) scale(.85)}.nav.prev{left:10px}.nav.next{right:10px}
 #backCategories{position:absolute;top:max(14px,env(safe-area-inset-top));left:14px;z-index:5;border:1px solid #ffffff35;background:#151515;color:#fff;border-radius:7px;padding:9px 13px;font-size:12px;letter-spacing:.4px}
 #catalog.category-mode #backCategories{display:block}#backCategories{display:none}
+#zeldaShortcut{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;z-index:5;border:1px solid #ffffff35;background:#151515;color:#fff;border-radius:7px;padding:9px 13px;font-size:12px;letter-spacing:.4px}
+#catalog.category-mode #zeldaShortcut{display:block}#zeldaShortcut{display:none}
 @keyframes crtOn{0%{opacity:0;transform:scale(1,.01)}40%{opacity:1;transform:scale(1,1.03)}70%{transform:scale(1,.99)}100%{opacity:1;transform:none}}
 #artFrame.crt-on #gameCover,#artFrame.crt-on #coverFallback{animation:crtOn .45s ease-out both}
 @keyframes typing{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
@@ -77,6 +79,7 @@ body{height:100svh;min-height:100%;overscroll-behavior:none}
 <section id="catalog" class="view" aria-label="Catálogo fan-made">
  <div id="stars" aria-hidden="true"><i id="starsA"></i><i id="starsB"></i><i id="starsC"></i></div><div id="glow"></div>
  <button id="backCategories" type="button">← Franquicias</button>
+ <button id="zeldaShortcut" type="button">Zelda ↗</button>
  <button class="nav prev" id="prev" aria-label="Anterior">‹</button>
  <div id="slide" role="button" tabindex="0" aria-label="Seleccionar">
   <div id="artFrame"><img id="gameCover" alt="Portada del juego"><div id="coverFallback"><strong></strong><span></span></div></div>
@@ -92,11 +95,37 @@ body{height:100svh;min-height:100%;overscroll-behavior:none}
  <div id="controlsPanel"></div>
 </section>
 <script>
+const cover=(repo,file)=>"https://raw.githubusercontent.com/libretro-thumbnails/"+repo+"/master/Named_Boxarts/"+encodeURIComponent(file);
 const categories=[
- {name:"The Legend of Zelda",maker:"JUEGOS FAN-MADE DE ZELDA",cover:"https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/The%20Legend%20of%20Zelda%20-%20Ocarina%20of%20Time%20(USA).png",fallback:"https://thumbnails.libretro.com/Nintendo%20-%20Nintendo%2064/Named_Boxarts/The%20Legend%20of%20Zelda%20-%20Ocarina%20of%20Time%20(USA).png"},
- {name:"Super Mario",maker:"JUEGOS FAN-MADE DE MARIO",cover:"https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Super%20Mario%2064%20(USA).png",fallback:"https://thumbnails.libretro.com/Nintendo%20-%20Nintendo%2064/Named_Boxarts/Super%20Mario%2064%20(USA).png"},
- {name:"Mario Kart",maker:"JUEGOS FAN-MADE DE MARIO KART",cover:"https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Mario%20Kart%2064%20(USA).png",fallback:"https://thumbnails.libretro.com/Nintendo%20-%20Nintendo%2064/Named_Boxarts/Mario%20Kart%2064%20(USA).png"},
- {name:"Super Smash Bros.",maker:"JUEGOS FAN-MADE DE SMASH BROS.",cover:"https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Super%20Smash%20Bros.%20(USA).png",fallback:"https://thumbnails.libretro.com/Nintendo%20-%20Nintendo%2064/Named_Boxarts/Super%20Smash%20Bros.%20(USA).png"}
+ {name:"The Legend of Zelda",maker:"FAN-MADE DE THE LEGEND OF ZELDA",cover:cover("Nintendo_-_Nintendo_64","Legend of Zelda, The - Ocarina of Time (USA).png")},
+ {name:"Super Mario",maker:"FAN-MADE DE SUPER MARIO",cover:cover("Nintendo_-_Nintendo_64","Super Mario 64 (USA).png")},
+ {name:"Mario Kart",maker:"FAN-MADE DE MARIO KART",cover:cover("Nintendo_-_Nintendo_64","Mario Kart 64 (USA).png")},
+ {name:"Super Smash Bros.",maker:"FAN-MADE DE SUPER SMASH BROS.",cover:cover("Nintendo_-_Nintendo_64","Super Smash Bros. (USA).png")},
+ {name:"Sonic the Hedgehog",maker:"FAN-MADE DE SONIC THE HEDGEHOG",cover:cover("Sega_-_Mega_Drive_-_Genesis","Sonic The Hedgehog (USA, Europe).png")},
+ {name:"Kirby",maker:"FAN-MADE DE KIRBY",cover:cover("Nintendo_-_Super_Nintendo_Entertainment_System","Kirby Super Star (USA).png")},
+ {name:"Donkey Kong",maker:"FAN-MADE DE DONKEY KONG",cover:cover("Nintendo_-_Super_Nintendo_Entertainment_System","Donkey Kong Country (USA).png")},
+ {name:"Mega Man",maker:"FAN-MADE DE MEGA MAN",cover:cover("Nintendo_-_Nintendo_Entertainment_System","Mega Man 2 (USA).png")},
+ {name:"Castlevania",maker:"FAN-MADE DE CASTLEVANIA",cover:cover("Nintendo_-_Nintendo_Entertainment_System","Castlevania (USA).png")},
+ {name:"Final Fantasy",maker:"FAN-MADE DE FINAL FANTASY",cover:cover("Nintendo_-_Super_Nintendo_Entertainment_System","Final Fantasy III (USA).png")},
+ {name:"Street Fighter",maker:"FAN-MADE DE STREET FIGHTER",cover:cover("Nintendo_-_Super_Nintendo_Entertainment_System","Street Fighter II Turbo (USA).png")},
+ {name:"Mortal Kombat",maker:"FAN-MADE DE MORTAL KOMBAT",cover:cover("Nintendo_-_Super_Nintendo_Entertainment_System","Mortal Kombat (USA).png")},
+ {name:"Crash Bandicoot",maker:"FAN-MADE DE CRASH BANDICOOT",cover:cover("Sony_-_PlayStation","Crash Bandicoot (USA).png")},
+ {name:"Spyro",maker:"FAN-MADE DE SPYRO",cover:cover("Sony_-_PlayStation","Spyro the Dragon (USA).png")},
+ {name:"Rayman",maker:"FAN-MADE DE RAYMAN",cover:cover("Sony_-_PlayStation","Rayman (USA).png")},
+ {name:"Bomberman",maker:"FAN-MADE DE BOMBERMAN",cover:cover("Nintendo_-_Super_Nintendo_Entertainment_System","Super Bomberman (USA).png")},
+ {name:"Animal Crossing",maker:"FAN-MADE DE ANIMAL CROSSING",cover:cover("Nintendo_-_GameCube","Animal Crossing (USA).png")},
+ {name:"Luigi's Mansion",maker:"FAN-MADE DE LUIGI'S MANSION",cover:cover("Nintendo_-_GameCube","Luigi's Mansion (USA).png")},
+ {name:"Yoshi",maker:"FAN-MADE DE YOSHI",cover:cover("Nintendo_-_Super_Nintendo_Entertainment_System","Super Mario World 2 - Yoshi's Island (USA).png")},
+ {name:"Wario",maker:"FAN-MADE DE WARIO",cover:cover("Nintendo_-_Game_Boy","Wario Land - Super Mario Land 3 (World).png")},
+ {name:"Star Fox",maker:"FAN-MADE DE STAR FOX",cover:cover("Nintendo_-_Super_Nintendo_Entertainment_System","Star Fox (USA).png")},
+ {name:"F-Zero",maker:"FAN-MADE DE F-ZERO",cover:cover("Nintendo_-_Super_Nintendo_Entertainment_System","F-Zero (USA).png")},
+ {name:"Pikmin",maker:"FAN-MADE DE PIKMIN",cover:cover("Nintendo_-_GameCube","Pikmin (USA).png")},
+ {name:"Metal Gear",maker:"FAN-MADE DE METAL GEAR",cover:cover("Sony_-_PlayStation","Metal Gear Solid (USA).png")},
+ {name:"Resident Evil",maker:"FAN-MADE DE RESIDENT EVIL",cover:cover("Sony_-_PlayStation","Resident Evil (USA).png")},
+ {name:"Tomb Raider",maker:"FAN-MADE DE TOMB RAIDER",cover:cover("Sony_-_PlayStation","Tomb Raider (USA).png")},
+ {name:"Grand Theft Auto",maker:"FAN-MADE DE GRAND THEFT AUTO",cover:cover("Sony_-_PlayStation","Grand Theft Auto (USA).png")},
+ {name:"EarthBound",maker:"FAN-MADE DE EARTHBOUND",cover:cover("Nintendo_-_Super_Nintendo_Entertainment_System","EarthBound (USA).png")},
+ {name:"Chrono Trigger",maker:"FAN-MADE DE CHRONO TRIGGER",cover:cover("Nintendo_-_Super_Nintendo_Entertainment_System","Chrono Trigger (USA).png")}
 ];
 const fanGames=[
  {name:"Dark Hyrule Fantasy Demo",cat:"The Legend of Zelda",maker:"E-Gor & Spire",platform:"NINTENDO 64",details:"Ocarina of Time ROM Hack · Demo",cover:"https://static.wixstatic.com/media/1a3348_ca1b03834afa413a93d5b5f20533ccbb~mv2.png/v1/fill/w_216%2Ch_162%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/dhf_demo_icon.png",fallback:"https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/The%20Legend%20of%20Zelda%20-%20Ocarina%20of%20Time%20(USA).png",embed:"https://www.retrogames.cc/embed/42736-dark-hyrule-fantasy-demo.html",controls:"Controles de Nintendo 64 · Flechas: mover · X: A · C: B · Z: gatillo Z · Enter: Start"},
@@ -120,7 +149,7 @@ function render(){
  $("slide").classList.add("changing");
  window.setTimeout(()=>{
   const items=currentItems(),idx=currentIndex(),item=items[idx];
-  if(!item){$("gameName").textContent="";$("maker").textContent="";$("count").textContent="";return}
+  if(!item){$("gameCover").style.display="none";$("coverFallback").style.display="none";$("gameName").textContent="Aún no hay fan-made añadidos";$("maker").textContent=categories[categoryIndex].name;$("tapHint").textContent="← Vuelve a franquicias para elegir otra";$("count").textContent="0 FAN-MADE";return}
   $("gameName").textContent=item.name;$("gameName").style.setProperty("--n",item.name.length);
   $("maker").textContent=mode==="categories"?item.maker:item.maker+" · "+item.details;
   $("tapHint").textContent=mode==="categories"?"Toca para ver los fan-made_":"Toca para jugar_";
@@ -133,6 +162,7 @@ function render(){
 function move(dir){const items=currentItems();if(!items.length)return;if(mode==="categories")categoryIndex=(categoryIndex+dir+items.length)%items.length;else gameIndex=(gameIndex+dir+items.length)%items.length;render()}
 function showCategoryGames(){mode="games";gameIndex=0;$("catalog").classList.add("category-mode");render()}
 function showCategories(){mode="categories";gameIndex=0;$("catalog").classList.remove("category-mode");$("catalog").classList.remove("launching");render()}
+function goToZelda(){categoryIndex=0;showCategoryGames()}
 function activate(){
  if(launching)return;
  if(mode==="categories"){showCategoryGames();return}
@@ -150,7 +180,7 @@ function openPlayer(game){
 function closePlayer(){$("gameFrame").src="about:blank";$("playerView").style.display="none";$("catalog").style.display="flex";$("catalog").classList.remove("launching");render()}
 $("prev").onclick=e=>{e.stopPropagation();move(-1)};$("next").onclick=e=>{e.stopPropagation();move(1)};
 $("slide").onclick=activate;$("slide").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();activate()}};
-$("backCategories").onclick=showCategories;$("playerBack").onclick=closePlayer;
+$("backCategories").onclick=showCategories;$("zeldaShortcut").onclick=goToZelda;$("playerBack").onclick=closePlayer;
 $("playerFullscreen").onclick=()=>{const f=$("gameFrame");if(f.requestFullscreen)f.requestFullscreen();else if(f.webkitRequestFullscreen)f.webkitRequestFullscreen()};
 $("controlsToggle").onclick=()=>$("controlsPanel").classList.toggle("visible");
 document.addEventListener("keydown",e=>{if($("playerView").style.display==="flex")return;if(e.key==="ArrowLeft")move(-1);if(e.key==="ArrowRight")move(1);if(e.key==="Escape"&&mode==="games")showCategories()});
