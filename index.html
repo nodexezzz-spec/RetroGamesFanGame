@@ -1,73 +1,162 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08090d"><title>RetroGamesFanMade</title><style>
-:root{color-scheme:dark;--bg:#08090d;--p:#131620;--line:#292d3b;--muted:#a1a6b5}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f7fb;font-family:system-ui,Arial,sans-serif}button,input{font:inherit}button{color:inherit;cursor:pointer}header{position:sticky;top:0;z-index:5;background:#090a0eee;backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:13px max(16px,calc((100vw - 1180px)/2));display:flex;justify-content:space-between;align-items:center}.brand{font-weight:900;letter-spacing:-.5px}.brand small{display:block;color:#a78bfa;font-size:9px;letter-spacing:2px}.btn,.chip{background:#191c27;border:1px solid var(--line);border-radius:10px;padding:10px 13px;font-weight:750}.btn:hover,.chip.active{border-color:#9b83ef;background:#29213f}main{max-width:1180px;margin:auto;padding:25px 18px}.hero{display:none}.toolbar{display:none}.filters{display:none}.chip{font-size:11px;color:#c5c6d0}.head{display:flex;justify-content:space-between;align-items:center;margin:25px 0 13px}.head h2{margin:0;font-size:21px}.head span{font-size:11px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}.cat{height:310px;text-align:left;position:relative;overflow:hidden;border:1px solid #ffffff20;border-radius:18px;background:linear-gradient(145deg,var(--a),var(--b));padding:0;box-shadow:0 12px 30px #0005;transition:transform .18s,border-color .18s}.cat:hover{transform:translateY(-5px);border-color:#b9a7ff}.cat:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#07080df5 0%,#07080d66 42%,transparent 100%);pointer-events:none}.cat .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92;transition:transform .25s}.cat:hover .art{transform:scale(1.05)}.cat .emoji{position:absolute;right:12px;top:10px;font-size:36px;z-index:1;filter:drop-shadow(0 3px 8px #000)}.cat div{position:absolute;z-index:1;left:15px;right:12px;bottom:15px}.cat strong{display:block;font-size:19px;text-shadow:0 2px 8px #000}.cat small{display:block;color:#e3e3ed;font-size:11px;margin-top:6px;line-height:1.4}.count{display:inline-block;margin-top:9px;font-size:10px;background:#08090dcc;border:1px solid #ffffff40;padding:5px 8px;border-radius:20px}.view{display:none}.view.active{display:block}.banner{border:1px solid var(--line);border-radius:18px;padding:23px;background:linear-gradient(120deg,var(--a),var(--b));position:relative;overflow:hidden}.banner:after{content:attr(data-emoji);position:absolute;right:16px;top:-18px;font-size:120px;opacity:.25}.banner h1{font-size:clamp(30px,5vw,46px);margin:7px 0}.banner p{max-width:650px;color:#e3e3ed}.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:13px;margin-top:16px}.game{background:var(--p);border:1px solid var(--line);border-radius:15px;overflow:hidden}.cover{height:150px;background:#201c31;display:grid;place-items:center}.cover img{width:100%;height:100%;object-fit:cover}.cover b{font-size:45px}.details{padding:14px}.details h3{margin:0 0 6px;font-size:17px}.meta{color:var(--muted);font-size:11px;line-height:1.6}.details p{font-size:12px;color:#d0d1db;line-height:1.5;min-height:34px}.actions{display:flex;gap:7px}.play{flex:1;border:0;border-radius:9px;background:#8b5cf6;padding:10px;font-weight:900}.info{border:1px solid var(--line);border-radius:9px;background:#202431;padding:9px}.empty{border:1px dashed #44495b;border-radius:15px;padding:25px;text-align:center;color:var(--muted);line-height:1.6}.empty strong{display:block;color:white;margin-bottom:6px}footer{max-width:1180px;margin:25px auto;padding:18px;color:#777d8f;border-top:1px solid var(--line);font-size:11px}#player{display:none;position:fixed;inset:0;z-index:20;background:#050609;flex-direction:column}#player.open{display:flex}.pbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;background:#131620;border-bottom:1px solid var(--line)}.pbar strong{font-size:12px}.frame{flex:1;min-height:0}.frame iframe{width:100%;height:100%;border:0}.pfoot{text-align:center;color:var(--muted);font-size:11px;padding:8px;border-top:1px solid var(--line)}@media(max-width:600px){header{padding:11px 13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cat{height:235px}.cat .emoji{font-size:28px}.cat strong{font-size:15px}.cat small{font-size:10px}.games{grid-template-columns:1fr}.pbar strong{font-size:10px}}
-</style></head><body>
-<header><div class="brand">🎮 RetroGamesFanMade<small>FAN PROJECTS UNIVERSE</small></div><button class="btn" id="home">⌂ Inicio</button></header>
-<main><section id="homeView" class="view active"><div class="head"><h2>Explorar franquicias</h2><span id="total"></span></div><div id="grid" class="grid"></div></section>
-<section id="catView" class="view"><button class="btn" id="back">← Todas las franquicias</button><div class="banner" id="banner"><div class="eyebrow">CATÁLOGO FAN-MADE</div><h1 id="catName"></h1><p id="catDesc"></p></div><div class="head"><h2>Juegos de esta franquicia</h2><span id="gameTotal"></span></div><div id="games" class="games"></div></section></main>
-<footer>RetroGamesFanMade · Catálogo comunitario. Las marcas pertenecen a sus propietarios; los proyectos no oficiales no están afiliados a las compañías originales.</footer>
-<section id="player"><div class="pbar"><button class="btn" id="close">← Volver</button><strong id="pTitle"></strong><button class="btn" id="full">⛶</button></div><div class="frame"><iframe id="iframe" allow="fullscreen; autoplay; gamepad; cross-origin-isolated" allowfullscreen></iframe></div><div class="pfoot" id="pInfo"></div></section>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>RetroGamesFanMade</title>
+<style>
+:root{color-scheme:dark;--white:#f7f7f7;--muted:#a5a5a5}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:var(--white);font-family:Arial,Helvetica,sans-serif}
+body{height:100svh;min-height:100%;overscroll-behavior:none}
+.view{position:fixed;inset:0;background:#000;overflow:hidden}
+#catalog{display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+#stars{position:absolute;inset:0;pointer-events:none;z-index:0}
+#stars i{position:absolute;inset:0;display:block;background-repeat:repeat;animation:twinkle 4s ease-in-out infinite}
+#starsA{background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 120px 80px,#ddd,transparent),radial-gradient(1.5px 1.5px at 230px 160px,#fff,transparent),radial-gradient(1px 1px at 60px 210px,#bbb,transparent);background-size:300px 300px}
+#starsB{background-image:radial-gradient(1px 1px at 80px 20px,#eee,transparent),radial-gradient(1.5px 1.5px at 190px 110px,#fff,transparent),radial-gradient(1px 1px at 270px 250px,#ccc,transparent);background-size:340px 340px;animation-duration:5.2s}
+#starsC{background-image:radial-gradient(1px 1px at 150px 40px,#fff,transparent),radial-gradient(1.5px 1.5px at 300px 200px,#ddd,transparent);background-size:380px 380px;animation-duration:7s}
+@keyframes twinkle{0%,100%{opacity:.22}50%{opacity:.85}}
+#glow{position:absolute;left:50%;top:44%;width:86vw;height:70vh;max-width:980px;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,#ffffff1c 0%,#ffffff08 40%,transparent 70%);pointer-events:none;z-index:0;animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.5;transform:translate(-50%,-50%) scale(.96)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}}
+#scanBar{position:absolute;left:0;right:0;top:0;height:140px;background:linear-gradient(to bottom,transparent,#ffffff0b,transparent);pointer-events:none;z-index:4;animation:scan 7s linear infinite}
+@keyframes scan{from{transform:translateY(-140px)}to{transform:translateY(100vh)}}
+#slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5vh 8vw 10vh;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;z-index:1}
+#artFrame{width:min(78vw,900px);height:min(67vh,680px);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+#artFrame:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 40%,#ffffff1f 50%,transparent 60%);transform:translateX(-100%);animation:sheen 5s ease-in-out infinite}
+@keyframes sheen{0%{transform:translateX(-100%)}55%,100%{transform:translateX(100%)}}
+#gameCover{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 22px 40px #ffffff18);pointer-events:none;transition:opacity .22s ease}
+#coverFallback{display:none;width:min(78vw,620px);height:min(67vh,600px);align-items:center;justify-content:center;flex-direction:column;gap:14px;text-align:center;background:radial-gradient(ellipse at 50% 45%,#344b35 0%,#15221a 45%,#080b09 78%);border:1px solid #293b2b;border-radius:8px;padding:24px}
+#coverFallback strong{font-family:Georgia,serif;font-size:clamp(28px,6vw,64px);font-weight:500;color:#f2e7c9;text-shadow:0 3px 20px #000}
+#coverFallback span{font-size:11px;letter-spacing:3px;color:#c8c0a3}
+#slide.changing #gameCover{opacity:0}
+#gameName{font-size:clamp(23px,3vw,39px);font-weight:700;letter-spacing:-.7px;margin:12px 0 0;text-align:center}
+#maker{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#888;margin-top:8px;text-align:center}
+#tapHint{font-size:11px;color:#686868;letter-spacing:1.6px;text-transform:uppercase;margin-top:25px;animation:blink 1.2s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+#count{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:2px;color:#656565;white-space:nowrap}
+.nav{position:absolute;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#777;font-size:48px;width:58px;height:85px;opacity:.55;cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent;font-family:"Courier New",monospace;transition:transform .15s,opacity .15s}
+.nav:hover,.nav:active{opacity:1;color:#fff}.nav:active{transform:translateY(-50%) scale(.85)}.nav.prev{left:10px}.nav.next{right:10px}
+#backCategories{position:absolute;top:max(14px,env(safe-area-inset-top));left:14px;z-index:5;border:1px solid #ffffff35;background:#151515;color:#fff;border-radius:7px;padding:9px 13px;font-size:12px;letter-spacing:.4px}
+#catalog.category-mode #backCategories{display:block}#backCategories{display:none}
+@keyframes crtOn{0%{opacity:0;transform:scale(1,.01)}40%{opacity:1;transform:scale(1,1.03)}70%{transform:scale(1,.99)}100%{opacity:1;transform:none}}
+#artFrame.crt-on #gameCover,#artFrame.crt-on #coverFallback{animation:crtOn .45s ease-out both}
+@keyframes typing{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+#gameName.typing{animation:typing calc(var(--n,10) * 45ms) steps(var(--n,10),end) both}
+@keyframes lateIn{from{opacity:0;letter-spacing:8px}to{opacity:1;letter-spacing:2px}}
+#maker.late{animation:lateIn .6s ease-out .25s both}
+@keyframes flicker{0%{opacity:0}20%{opacity:1}30%{opacity:.3}45%,100%{opacity:1}}
+#count.flicker{animation:flicker .5s linear both}
+@keyframes blackIn{from{opacity:0}to{opacity:1}}
+#catalog{animation:blackIn .6s ease-out}
+#launchFlash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:8}
+#launchFlash.on{animation:flash .6s ease-out forwards}
+@keyframes flash{0%{opacity:0}20%{opacity:.85}100%{opacity:0}}
+#catalog.launching{animation:iris .7s cubic-bezier(.6,0,.8,.4) forwards}
+#catalog.launching #artFrame{animation:spinOut .7s cubic-bezier(.6,0,.9,.4) forwards}
+#catalog.launching #gameName,#catalog.launching #maker,#catalog.launching #tapHint,#catalog.launching #count,#catalog.launching .nav,#catalog.launching #backCategories{animation:fadeOutLaunch .25s ease-in forwards}
+@keyframes iris{from{clip-path:circle(150% at 50% 50%)}to{clip-path:circle(0% at 50% 50%)}}
+@keyframes spinOut{0%{transform:perspective(900px) rotateY(0) scale(1);opacity:1}100%{transform:perspective(900px) rotateY(720deg) scale(.3);opacity:0}}
+@keyframes fadeOutLaunch{to{opacity:0}}
+#playerView{display:none;z-index:20;flex-direction:column;animation:blackIn .4s ease-out}
+#playerBar{height:48px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;background:#101010;border-bottom:1px solid #ffffff20}
+#playerBar strong{font-size:13px;letter-spacing:1px;text-align:center}
+#playerBar button{border:1px solid #ffffff35;background:#181818;color:#fff;border-radius:7px;padding:8px 12px}
+#emulatorScreen{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#emulatorScreen iframe{display:block;width:min(100%,1100px);height:100%;min-height:0;border:0;background:#000}
+#gameInfo{min-height:38px;flex:none;display:flex;align-items:center;justify-content:center;gap:18px;color:#aaa;font-size:11px;letter-spacing:1px;padding:4px 8px}
+#gameInfo button{background:#202020;color:#fff;border:1px solid #444;border-radius:6px;padding:5px 10px}
+#controlsPanel{display:none;position:absolute;z-index:3;bottom:12px;left:12px;background:#171717ed;border:1px solid #444;border-radius:10px;padding:12px;gap:10px;flex-wrap:wrap;font-size:12px;color:#eee;max-width:calc(100% - 24px)}
+#controlsPanel.visible{display:flex}
+@media(max-width:600px){#slide{padding:4vh 12vw 11vh}#artFrame{width:88vw;height:57vh}#gameCover{max-width:100%;max-height:100%}#gameName{font-size:25px}.nav{font-size:38px;width:35px}.nav.prev{left:0}.nav.next{right:0}#playerBar strong{font-size:10px}#playerBar button{padding:7px 8px;font-size:11px}#gameInfo{gap:8px;font-size:9px;flex-wrap:wrap}#emulatorScreen iframe{width:100%;height:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<section id="catalog" class="view" aria-label="Catálogo fan-made">
+ <div id="stars" aria-hidden="true"><i id="starsA"></i><i id="starsB"></i><i id="starsC"></i></div><div id="glow"></div>
+ <button id="backCategories" type="button">← Franquicias</button>
+ <button class="nav prev" id="prev" aria-label="Anterior">‹</button>
+ <div id="slide" role="button" tabindex="0" aria-label="Seleccionar">
+  <div id="artFrame"><img id="gameCover" alt="Portada del juego"><div id="coverFallback"><strong></strong><span></span></div></div>
+  <div id="gameName"></div><div id="maker"></div><div id="tapHint">Toca para ver los fan-made_</div>
+ </div>
+ <button class="nav next" id="next" aria-label="Siguiente">›</button>
+ <div id="count"></div><div id="launchFlash"></div><div id="scanBar"></div>
+</section>
+<section id="playerView" class="view" aria-label="Juego">
+ <div id="playerBar"><button id="playerBack" type="button">← Volver</button><strong id="playerTitle"></strong><button id="playerFullscreen" type="button">⛶ Pantalla completa</button></div>
+ <div id="gameInfo"><span id="gamePlatform"></span><span id="gameDetails"></span><button id="controlsToggle" type="button">Controles</button></div>
+ <div id="emulatorScreen"><iframe id="gameFrame" title="Juego fan-made" allowfullscreen webkitallowfullscreen mozallowfullscreen scrolling="no" allow="cross-origin-isolated"></iframe></div>
+ <div id="controlsPanel"></div>
+</section>
 <script>
-const raw=[
-["Super Mario","🍄","Plataformas, aventuras y ROM hacks","#552d9b","#17142c"],["Mario Kart","🏎️","Carreras, pistas y modificaciones","#9b3d27","#28151b"],["The Legend of Zelda","🗡️","Aventuras, mazmorras y ROM hacks","#386b45","#14251e"],["Sonic the Hedgehog","💨","Fangames de velocidad y plataformas","#245eae","#121d39"],["Pokémon","⚡","Nuevas regiones, historias y criaturas","#a64b37","#291a27"],["Super Smash Bros.","🥊","Lucha, personajes y escenarios","#8c394b","#271723"],["Kirby","⭐","Plataformas y aventuras","#a84e91","#321a36"],["Donkey Kong","🍌","Plataformas y aventuras","#8d5427","#2a2017"],["Metroid","🚀","Exploración y ciencia ficción","#287d7b","#122827"],["Mega Man","🤖","Acción y plataformas","#3265a5","#151e32"],["Castlevania","🦇","Aventuras góticas y metroidvania","#69427f","#21162d"],["Final Fantasy","💎","RPG e historias alternativas","#465d9e","#171c32"],["Dragon Quest","🐉","Aventuras RPG","#547e42","#19271b"],["Street Fighter","👊","Juegos de lucha","#9b4b2d","#2b1b19"],["Mortal Kombat","🐲","Lucha y proyectos de fans","#8b342e","#291515"],["Crash Bandicoot","🌀","Plataformas y niveles","#a35c27","#2b2017"],["Spyro","🐲","Aventuras de plataformas","#6846a2","#201a35"],["Rayman","🖐️","Plataformas y aventuras","#8d6a2c","#292318"],["Pac-Man","🟡","Laberintos y arcade","#a18a27","#2b2715"],["Tetris","🧩","Variantes del puzle clásico","#287e92","#14252c"],["Bomberman","💣","Arcade y multijugador","#9b552c","#2a1e17"],["Contra","🎮","Acción y homenajes clásicos","#586a42","#1c2419"],["Doom","👾","Mapas y campañas comunitarias","#8c3434","#2a171b"],["Quake","🌀","Mapas y niveles","#5d4d8c","#1d1b2b"],["Half-Life","🔬","Mods y campañas","#8b6a36","#292317"],["Portal","🧪","Puzles y cámaras de prueba","#347c91","#14252b"],["Minecraft","⛏️","Mods, mapas y minijuegos","#477d43","#18281b"],["Undertale","❤️","Fangames y rutas alternativas","#754d8e","#21192d"],["Terraria","🌳","Mods y aventuras","#417b54","#17291e"],["Celeste","🏔️","Niveles y desafíos","#426ba7","#172039"],["Animal Crossing","🏡","Experiencias de vida vecinal","#538b60","#192b21"],["Luigi's Mansion","👻","Misterio y aventuras","#477c51","#18291f"],["Yoshi","🥚","Plataformas y aventuras","#4d8a54","#1a2a1d"],["Wario","🪙","Plataformas y microjuegos","#9a742c","#2c2417"],["Star Fox","🛸","Naves y aventuras espaciales","#466c9b","#172337"],["F-Zero","🏁","Carreras futuristas","#3e6e9a","#152338"],["Fire Emblem","🛡️","Estrategia y fantasía","#76503f","#281d1a"],["Pikmin","🌱","Aventuras y estrategia","#648c3f","#202a19"],["Xenoblade Chronicles","⚔️","Proyectos RPG","#5b609c","#1b1d34"],["Metal Gear","📡","Mods y aventuras de sigilo","#526a6b","#192426"],["Resident Evil","🧟","Terror y supervivencia","#79433e","#291819"],["Tomb Raider","🧭","Aventuras y niveles","#8b653c","#2a2119"],["Grand Theft Auto","🚘","Mods y mapas","#6c6d42","#222519"],["Halo","🪐","Mapas y proyectos de ciencia ficción","#527c66","#172820"],["Bob Esponja","🧽","Aventuras de Fondo de Bikini","#a18a36","#302817"],["The Simpsons","🍩","Juegos inspirados en Springfield","#9a7d31","#2d2417"],["Sailor Moon","🌙","Proyectos inspirados en la serie","#76518e","#241a30"],["Sonic & Mario Crossover","🌟","Crossover de distintas sagas","#8a4c86","#29182b"],["EarthBound","☄️","RPG y aventuras inspiradas en la saga","#547b8a","#17262c"],["Mother","🌍","Fangames y homenajes RPG","#547b8a","#17262c"],["Chrono Trigger","⌛","Proyectos RPG y homenajes","#8a6544","#2a2119"],["Golden Sun","☀️","Aventuras RPG y fantasía","#9a773c","#302517"],["Shinobi","🥷","Acción y plataformas","#586a7d","#19232d"],["Ninja Gaiden","🥷","Acción y aventuras","#536b83","#19232d"],["Sonic the Hedgehog 2D","💎","Proyectos clásicos de Sonic","#245eae","#121d39"],["Deltarune","♟️","Fangames y proyectos inspirados en Deltarune","#624d8c","#211a30"],["Five Nights at Freddy's","🐻","Fangames y proyectos de terror","#75423e","#281819"],["Bendy","🎬","Proyectos inspirados en el universo Bendy","#74523d","#241d19"],["Cuphead","☕","Niveles y proyectos de estilo clásico","#a34b42","#2c1919"],["Sonic & Knuckles","💠","Mods y proyectos clásicos","#245eae","#121d39"]
+const categories=[
+ {name:"The Legend of Zelda",maker:"JUEGOS FAN-MADE DE ZELDA",cover:"https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/The%20Legend%20of%20Zelda%20-%20Ocarina%20of%20Time%20(USA).png",fallback:"https://thumbnails.libretro.com/Nintendo%20-%20Nintendo%2064/Named_Boxarts/The%20Legend%20of%20Zelda%20-%20Ocarina%20of%20Time%20(USA).png"},
+ {name:"Super Mario",maker:"JUEGOS FAN-MADE DE MARIO",cover:"https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Super%20Mario%2064%20(USA).png",fallback:"https://thumbnails.libretro.com/Nintendo%20-%20Nintendo%2064/Named_Boxarts/Super%20Mario%2064%20(USA).png"},
+ {name:"Mario Kart",maker:"JUEGOS FAN-MADE DE MARIO KART",cover:"https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Mario%20Kart%2064%20(USA).png",fallback:"https://thumbnails.libretro.com/Nintendo%20-%20Nintendo%2064/Named_Boxarts/Mario%20Kart%2064%20(USA).png"},
+ {name:"Super Smash Bros.",maker:"JUEGOS FAN-MADE DE SMASH BROS.",cover:"https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Super%20Smash%20Bros.%20(USA).png",fallback:"https://thumbnails.libretro.com/Nintendo%20-%20Nintendo%2064/Named_Boxarts/Super%20Smash%20Bros.%20(USA).png"}
 ];
-const artwork={
-"Super Mario":["Nintendo_-_Super_Nintendo_Entertainment_System","Super Mario World (USA).png"],
-"Mario Kart":["Nintendo_-_Nintendo_64","Mario Kart 64 (USA).png"],
-"The Legend of Zelda":["Nintendo_-_Nintendo_64","The Legend of Zelda - Ocarina of Time (USA).png"],
-"Sonic the Hedgehog":["Sega_-_Mega_Drive_-_Genesis","Sonic The Hedgehog (USA, Europe).png"],
-"Pokémon":["Nintendo_-_Game_Boy_Advance","Pokemon - Emerald Version (USA).png"],
-"Super Smash Bros.":["Nintendo_-_Nintendo_64","Super Smash Bros. (USA).png"],
-"Kirby":["Nintendo_-_Super_Nintendo_Entertainment_System","Kirby Super Star (USA).png"],
-"Donkey Kong":["Nintendo_-_Super_Nintendo_Entertainment_System","Donkey Kong Country (USA).png"],
-"Metroid":["Nintendo_-_Super_Nintendo_Entertainment_System","Super Metroid (USA).png"],
-"Mega Man":["Nintendo_-_Nintendo_Entertainment_System","Mega Man 2 (USA).png"],
-"Castlevania":["Nintendo_-_Nintendo_Entertainment_System","Castlevania (USA).png"],
-"Final Fantasy":["Nintendo_-_Super_Nintendo_Entertainment_System","Final Fantasy III (USA).png"],
-"Dragon Quest":["Nintendo_-_Nintendo_Entertainment_System","Dragon Warrior (USA).png"],
-"Street Fighter":["Nintendo_-_Super_Nintendo_Entertainment_System","Street Fighter II Turbo (USA).png"],
-"Mortal Kombat":["Nintendo_-_Super_Nintendo_Entertainment_System","Mortal Kombat (USA).png"],
-"Crash Bandicoot":["Sony_-_PlayStation","Crash Bandicoot (USA).png"],
-"Spyro":["Sony_-_PlayStation","Spyro the Dragon (USA).png"],
-"Rayman":["Sony_-_PlayStation","Rayman (USA).png"],
-"Pac-Man":["Nintendo_-_Nintendo_Entertainment_System","Pac-Man (USA).png"],
-"Tetris":["Nintendo_-_Game_Boy","Tetris (World).png"],
-"Bomberman":["Nintendo_-_Super_Nintendo_Entertainment_System","Super Bomberman (USA).png"],
-"Contra":["Nintendo_-_Nintendo_Entertainment_System","Contra (USA).png"],
-"Animal Crossing":["Nintendo_-_GameCube","Animal Crossing (USA).png"],
-"Luigi's Mansion":["Nintendo_-_GameCube","Luigi's Mansion (USA).png"],
-"Yoshi":["Nintendo_-_Super_Nintendo_Entertainment_System","Super Mario World 2 - Yoshi's Island (USA).png"],
-"Wario":["Nintendo_-_Game_Boy","Wario Land - Super Mario Land 3 (World).png"],
-"Star Fox":["Nintendo_-_Super_Nintendo_Entertainment_System","Star Fox (USA).png"],
-"F-Zero":["Nintendo_-_Super_Nintendo_Entertainment_System","F-Zero (USA).png"],
-"Fire Emblem":["Nintendo_-_Game_Boy_Advance","Fire Emblem (USA).png"],
-"Pikmin":["Nintendo_-_GameCube","Pikmin (USA).png"],
-"Metal Gear":["Sony_-_PlayStation","Metal Gear Solid (USA).png"],
-"Resident Evil":["Sony_-_PlayStation","Resident Evil (USA).png"],
-"Tomb Raider":["Sony_-_PlayStation","Tomb Raider (USA).png"],
-"Grand Theft Auto":["Sony_-_PlayStation","Grand Theft Auto (USA).png"],
-"EarthBound":["Nintendo_-_Super_Nintendo_Entertainment_System","EarthBound (USA).png"],
-"Mother":["Nintendo_-_Nintendo_Entertainment_System","Mother (Japan).png"],
-"Chrono Trigger":["Nintendo_-_Super_Nintendo_Entertainment_System","Chrono Trigger (USA).png"],
-"Golden Sun":["Nintendo_-_Game_Boy_Advance","Golden Sun (USA).png"],
-"Shinobi":["Sega_-_Mega_Drive_-_Genesis","The Revenge of Shinobi (USA).png"],
-"Ninja Gaiden":["Nintendo_-_Nintendo_Entertainment_System","Ninja Gaiden (USA).png"],
-"Sonic & Knuckles":["Sega_-_Mega_Drive_-_Genesis","Sonic & Knuckles (USA).png"],
-"Sonic the Hedgehog 2D":["Sega_-_Mega_Drive_-_Genesis","Sonic The Hedgehog 3 (USA).png"]
-};
-const cats=raw.map((x,i)=>({id:i,name:x[0],emoji:x[1],desc:x[2],a:x[3],b:x[4],art:artwork[x[0]]?("https://raw.githubusercontent.com/libretro-thumbnails/"+artwork[x[0]][0]+"/master/Named_Boxarts/"+encodeURIComponent(artwork[x[0]][1]).replace(/%20/g,"%20")):""}));
-const games=[
-{name:"Dark Hyrule Fantasy Demo",cat:"The Legend of Zelda",maker:"E-Gor & Spire",platform:"Nintendo 64",detail:"Ocarina of Time ROM Hack · Demo",cover:"https://static.wixstatic.com/media/1a3348_ca1b03834afa413a93d5b5f20533ccbb~mv2.png/v1/fill/w_216%2Ch_162%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/dhf_demo_icon.png",url:"https://www.retrogames.cc/embed/42736-dark-hyrule-fantasy-demo.html",desc:"Demo fan-made basada en The Legend of Zelda: Ocarina of Time."},
-{name:"Zelda's Birthday",cat:"The Legend of Zelda",maker:"Spinout (Rhett Osborne)",platform:"Nintendo 64",detail:"Ocarina of Time · Aventura fan-made",cover:"https://pbs.twimg.com/media/Fxjl5OzaMAAgKwZ.jpg",url:"https://www.retrogames.cc/embed/44123-zeldas-birthday.html",desc:"Aventura fan-made de Ocarina of Time con mazmorras rediseñadas."},
-{name:"Return to Yoshi's Island 64 Demo",cat:"Super Mario",maker:"Kaze Emanuar",platform:"Nintendo 64",detail:"Super Mario 64 ROM Hack · Demo",cover:"https://cdn.emugamers.com/retrogames/covers/n64/9f5fc39e8d2ce828.png",url:"https://www.retrogames.cc/embed/42324-return-to-yoshis-island-64-demo.html",desc:"Demo de Super Mario 64 con escenarios inspirados en Yoshi's Island."},
-{name:"Ermii Kart DS: Legacy Edition",cat:"Mario Kart",maker:"Ermii Kart DS Team",platform:"Nintendo DS",detail:"Mario Kart DS · ROM Hack",cover:"https://img.youtube.com/vi/EbbYxyIFCvY/hqdefault.jpg",url:"https://www.retrogames.cc/embed/42456-ermii-kart-ds-legacy-edition.html",desc:"Mod de Mario Kart DS con circuitos y contenido personalizado."},
-{name:"Smash Remix 1.4.1",cat:"Super Smash Bros.",maker:"Smash Remix Team",platform:"Nintendo 64",detail:"Super Smash Bros. · ROM Hack",cover:"https://www.romstation.fr/romstation/resources/games/n64/cover/68790.jpg",url:"https://www.retrogames.cc/embed/45117-smash-remix-1-4-1.html",desc:"Mod de Super Smash Bros. con personajes y escenarios adicionales."},
-{name:"MK64: Hooting Time 1.0",cat:"Mario Kart",maker:"HootHootN64",platform:"Nintendo 64",detail:"Mario Kart 64 · ROM Hack",cover:"https://images.gamebanana.com/img/ss/mods/6314d81d753d1.jpg",url:"https://www.retrogames.cc/embed/43939-mk64-hooting-time-1-0.html",desc:"ROM hack de Mario Kart 64 creado por HootHootN64."}
+const fanGames=[
+ {name:"Dark Hyrule Fantasy Demo",cat:"The Legend of Zelda",maker:"E-Gor & Spire",platform:"NINTENDO 64",details:"Ocarina of Time ROM Hack · Demo",cover:"https://static.wixstatic.com/media/1a3348_ca1b03834afa413a93d5b5f20533ccbb~mv2.png/v1/fill/w_216%2Ch_162%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/dhf_demo_icon.png",fallback:"https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/The%20Legend%20of%20Zelda%20-%20Ocarina%20of%20Time%20(USA).png",embed:"https://www.retrogames.cc/embed/42736-dark-hyrule-fantasy-demo.html",controls:"Controles de Nintendo 64 · Flechas: mover · X: A · C: B · Z: gatillo Z · Enter: Start"},
+ {name:"Zelda's Birthday",cat:"The Legend of Zelda",maker:"Spinout (Rhett Osborne)",platform:"NINTENDO 64",details:"Ocarina of Time · Aventura fan-made",cover:"https://pbs.twimg.com/media/Fxjl5OzaMAAgKwZ.jpg",fallback:"https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/The%20Legend%20of%20Zelda%20-%20Ocarina%20of%20Time%20(USA).png",embed:"https://www.retrogames.cc/embed/44123-zeldas-birthday.html",controls:"Controles de Nintendo 64 · Flechas: mover · X: A · C: B · Z: gatillo Z · Enter: Start"},
+ {name:"Return to Yoshi's Island 64 Demo",cat:"Super Mario",maker:"Kaze Emanuar",platform:"NINTENDO 64",details:"Super Mario 64 ROM Hack · Demo",cover:"https://cdn.emugamers.com/retrogames/covers/n64/9f5fc39e8d2ce828.png",fallback:"https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Super%20Mario%2064%20(USA).png",embed:"https://www.retrogames.cc/embed/42324-return-to-yoshis-island-64-demo.html",controls:"Controles de Nintendo 64 · Flechas: mover · X: A · C: B · Z: gatillo Z · Enter: Start"},
+ {name:"Ermii Kart DS: Legacy Edition",cat:"Mario Kart",maker:"Ermii Kart DS Team",platform:"NINTENDO DS",details:"Mario Kart DS · ROM Hack",cover:"https://img.youtube.com/vi/EbbYxyIFCvY/hqdefault.jpg",fallback:"https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_DS/master/Named_Boxarts/Mario%20Kart%20DS%20(USA).png",embed:"https://www.retrogames.cc/embed/42456-ermii-kart-ds-legacy-edition.html",controls:"Controles de Nintendo DS · Flechas: mover · X / Z: botones principales · Enter: Start · Pantalla táctil si el emulador la ofrece"},
+ {name:"Smash Remix 1.4.1",cat:"Super Smash Bros.",maker:"Smash Remix Team",platform:"NINTENDO 64",details:"Super Smash Bros. · ROM Hack",cover:"https://www.romstation.fr/romstation/resources/games/n64/cover/68790.jpg",fallback:"https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Super%20Smash%20Bros.%20(USA).png",embed:"https://www.retrogames.cc/embed/45117-smash-remix-1-4-1.html",controls:"Controles de Nintendo 64 · Flechas: mover · X: A · C: B · Z: Z · Enter: Start"},
+ {name:"MK64: Hooting Time 1.0",cat:"Mario Kart",maker:"HootHootN64",platform:"NINTENDO 64",details:"Mario Kart 64 · ROM Hack",cover:"https://images.gamebanana.com/img/ss/mods/6314d81d753d1.jpg",fallback:"https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Nintendo_64/master/Named_Boxarts/Mario%20Kart%2064%20(USA).png",embed:"https://www.retrogames.cc/embed/43939-mk64-hooting-time-1-0.html",controls:"Controles de Nintendo 64 · Flechas: conducir · X: A · C: B · Z: gatillo Z · Enter: Start"}
 ];
-let filter="all";const $=id=>document.getElementById(id);const listFor=c=>games.filter(g=>g.cat===c.name);
-function render(){const list=cats;$("total").textContent=list.length+" secciones";$("grid").innerHTML=list.map(c=>'<button class="cat" data-id="'+c.id+'" style="--a:'+c.a+';--b:'+c.b+'">'+(c.art?'<img class="art" loading="lazy" src="'+c.art+'" alt="Portada original de '+c.name+'" onerror="this.style.display=\'none\'">':'')+'<span class="emoji">'+c.emoji+'</span><div><strong>'+c.name+'</strong><small>'+c.desc+'</small><span class="count">'+listFor(c).length+' fan-made</span></div></button>').join("");document.querySelectorAll(".cat").forEach(b=>b.onclick=()=>openCat(+b.dataset.id))}
-function openCat(id){const c=cats[id],arr=listFor(c);$("homeView").classList.remove("active");$("catView").classList.add("active");$("banner").style.setProperty("--a",c.a);$("banner").style.setProperty("--b",c.b);$("banner").dataset.emoji=c.emoji;$("catName").textContent=c.name;$("catDesc").textContent=c.desc;$("gameTotal").textContent=arr.length+" proyectos";$("games").innerHTML=arr.length?arr.map((g,i)=>'<article class="game"><div class="cover"><img src="'+g.cover+'" alt="Portada de '+g.name+'" onerror="this.remove();this.parentNode.innerHTML=\'<b>'+c.emoji+'</b>\'"></div><div class="details"><h3>'+g.name+'</h3><div class="meta">'+g.platform+' · '+g.detail+'<br>Creado por: '+g.maker+'</div><p>'+g.desc+'</p><div class="actions"><button class="play" data-play="'+i+'">Jugar</button><button class="info" data-info="'+i+'">Detalles</button></div></div></article>').join(""):'<div class="empty" style="grid-column:1/-1"><strong>Próximamente</strong>Esta sección ya está preparada. Todavía no hay juegos fan-made verificados añadidos a esta franquicia.</div>';document.querySelectorAll("[data-play]").forEach(b=>b.onclick=()=>play(arr[+b.dataset.play]));document.querySelectorAll("[data-info]").forEach(b=>b.onclick=()=>{let g=arr[+b.dataset.info];alert(g.name+"\nFranquicia: "+g.cat+"\nPlataforma: "+g.platform+"\nCreador: "+g.maker+"\n\n"+g.desc)});window.scrollTo(0,0)}
-function goHome(){closePlayer();$("catView").classList.remove("active");$("homeView").classList.add("active");window.scrollTo(0,0)}
-function play(g){$("pTitle").textContent=g.name;$("pInfo").textContent=g.platform+" · "+g.maker+" · Si no carga integrado, puede que la página original bloquee la inserción.";$("iframe").src=g.url;$("player").classList.add("open")}
-function closePlayer(){$("iframe").src="about:blank";$("player").classList.remove("open")}
-$("back").onclick=goHome;$("home").onclick=goHome;$("close").onclick=closePlayer;$("full").onclick=()=>{let f=$("iframe");if(f.requestFullscreen)f.requestFullscreen();else if(f.webkitRequestFullscreen)f.webkitRequestFullscreen()};render();
-</script></body></html>
+const $=id=>document.getElementById(id);
+let mode="categories",categoryIndex=0,gameIndex=0,coverAttempt=0,launching=false,glitchTimer=null;
+function currentItems(){return mode==="categories"?categories:fanGames.filter(g=>g.cat===categories[categoryIndex].name)}
+function currentIndex(){return mode==="categories"?categoryIndex:gameIndex}
+function replay(el,cls){el.classList.remove("crt-on","typing","late","flicker","glitch");void el.offsetWidth;if(cls)el.classList.add(cls)}
+function setCover(item){
+ const img=$("gameCover");$("coverFallback").style.display="none";$("coverFallback").querySelector("strong").textContent=item.name;$("coverFallback").querySelector("span").textContent=item.maker.toUpperCase();img.style.display="block";coverAttempt=0;
+ img.onerror=()=>{if(coverAttempt===0&&item.fallback){coverAttempt++;img.src=item.fallback;return}img.style.display="none";$("coverFallback").style.display="flex"};
+ img.src=item.cover||item.fallback;img.alt="Portada de "+item.name;
+}
+function render(){
+ $("slide").classList.add("changing");
+ window.setTimeout(()=>{
+  const items=currentItems(),idx=currentIndex(),item=items[idx];
+  if(!item){$("gameName").textContent="";$("maker").textContent="";$("count").textContent="";return}
+  $("gameName").textContent=item.name;$("gameName").style.setProperty("--n",item.name.length);
+  $("maker").textContent=mode==="categories"?item.maker:item.maker+" · "+item.details;
+  $("tapHint").textContent=mode==="categories"?"Toca para ver los fan-made_":"Toca para jugar_";
+  $("count").textContent=String(idx+1).padStart(2,"0")+" / "+String(items.length).padStart(2,"0");
+  setCover(item);$("slide").classList.remove("changing");
+  replay($("artFrame"),"crt-on");replay($("gameName"),"typing");replay($("maker"),"late");replay($("count"),"flicker");
+  clearTimeout(glitchTimer);glitchTimer=setTimeout(()=>replay($("gameName"),"glitch"),item.name.length*45+80);
+ },110);
+}
+function move(dir){const items=currentItems();if(!items.length)return;if(mode==="categories")categoryIndex=(categoryIndex+dir+items.length)%items.length;else gameIndex=(gameIndex+dir+items.length)%items.length;render()}
+function showCategoryGames(){mode="games";gameIndex=0;$("catalog").classList.add("category-mode");render()}
+function showCategories(){mode="categories";gameIndex=0;$("catalog").classList.remove("category-mode");$("catalog").classList.remove("launching");render()}
+function activate(){
+ if(launching)return;
+ if(mode==="categories"){showCategoryGames();return}
+ const game=currentItems()[gameIndex];if(!game||!game.embed)return;
+ launching=true;$("catalog").classList.remove("launching");void $("catalog").offsetWidth;$("catalog").classList.add("launching");
+ $("launchFlash").classList.remove("on");void $("launchFlash").offsetWidth;$("launchFlash").classList.add("on");
+ setTimeout(()=>{launching=false;openPlayer(game)},700);
+}
+function openPlayer(game){
+ $("catalog").style.display="none";$("playerView").style.display="flex";
+ $("playerTitle").textContent=game.name.toUpperCase();$("gamePlatform").textContent=game.platform;$("gameDetails").textContent=game.details;
+ $("controlsPanel").textContent=game.controls||"Los controles dependen del emulador integrado.";
+ $("gameFrame").src=game.embed;
+}
+function closePlayer(){$("gameFrame").src="about:blank";$("playerView").style.display="none";$("catalog").style.display="flex";$("catalog").classList.remove("launching");render()}
+$("prev").onclick=e=>{e.stopPropagation();move(-1)};$("next").onclick=e=>{e.stopPropagation();move(1)};
+$("slide").onclick=activate;$("slide").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();activate()}};
+$("backCategories").onclick=showCategories;$("playerBack").onclick=closePlayer;
+$("playerFullscreen").onclick=()=>{const f=$("gameFrame");if(f.requestFullscreen)f.requestFullscreen();else if(f.webkitRequestFullscreen)f.webkitRequestFullscreen()};
+$("controlsToggle").onclick=()=>$("controlsPanel").classList.toggle("visible");
+document.addEventListener("keydown",e=>{if($("playerView").style.display==="flex")return;if(e.key==="ArrowLeft")move(-1);if(e.key==="ArrowRight")move(1);if(e.key==="Escape"&&mode==="games")showCategories()});
+let touchX=0,touchY=0;
+$("catalog").addEventListener("touchstart",e=>{touchX=e.changedTouches[0].clientX;touchY=e.changedTouches[0].clientY},{passive:true});
+$("catalog").addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){move(dx<0?1:-1);e.preventDefault()}},{passive:false});
+render();
+</script>
+</body></html>
